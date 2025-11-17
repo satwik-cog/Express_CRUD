@@ -22,11 +22,11 @@ app.use(express.urlencoded({ extended: false }))
 
 app.get('/', (req, res) => {
     let sql = "SELECT * FROM users";
-    db.query(sql, (err, result) => {
+    db.query(sql, (err, rows) => {
         if(err) throw err;
         res.render('user_index', {
             title : 'This is the user_index page',
-            users : result.rows
+            users : rows
         });
     });
 });
@@ -64,12 +64,12 @@ app.get('/delete/:userId', (req,res) => {
 app.get('/edit/:userId', (req, res) => {
     const userID = req.params.userId;
     let sql = "SELECT * FROM users WHERE id = $1";
-    db.query(sql, [userID], (err, result) => {
+    db.query(sql, [userID], (err, rows) => {
         if (err) throw err;
-        console.log(result.rows[0])
+        console.log(rows[0])
         res.render('user_edit', {
             title: 'This is edit user page',
-            user: result.rows[0]
+            user: rows[0]
         });
     });
 });
