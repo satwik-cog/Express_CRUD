@@ -36,6 +36,16 @@ if (DB_TYPE === 'mysql') {
     });
 }
 
+function convertMySQLToPostgreSQL(sql, params) {
+    if (!Array.isArray(params) || params.length === 0) {
+        return { sql, params };
+    }
+    
+    let paramIndex = 1;
+    const convertedSql = sql.replace(/\?/g, () => `$${paramIndex++}`);
+    return { sql: convertedSql, params };
+}
+
 function query(sql, params, callback) {
     if (DB_TYPE === 'mysql') {
         mysqlConnection.query(sql, params, callback);
@@ -45,7 +55,9 @@ function query(sql, params, callback) {
             params = [];
         }
         
-        pgPool.query(sql, params, (err, result) => {
+        const converted = convertMySQLToPostgreSQL(sql, params);
+        
+        pgPool.query(converted.sql, converted.params, (err, result) => {
             if (err) {
                 return callback(err);
             }
