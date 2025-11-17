@@ -45,8 +45,8 @@ app.get('/add', (req, res) => {
 
 app.post('/save', (req , res) => {
     let data = {name: req.body.name, email: req.body.email, phone_no: req.body.phone_no};
-    let sql = "INSERT INTO users SET ?";
-    db.query(sql, data, (err, results) => {
+    let sql = "INSERT INTO users (name, email, phone_no) VALUES (?, ?, ?)";
+    db.query(sql, [data.name, data.email, data.phone_no], (err, results) => {
         if (err) throw err;
         res.redirect('/');
     });
