@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Connect AWS to Devin</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .connect-card {
+      background: white;
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .cloud-icon {
+      font-size: 72px;
+      margin-bottom: 8px;
+    }
+
+    .connect-card h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #232f3e;
+      margin-bottom: 8px;
+    }
+
+    .connect-card p.subtitle {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .form-group .form-control {
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 18px;
+      border: 2px solid #e0e0e0;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-group .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+    }
+
+    .form-group .form-control::placeholder {
+      color: #bbb;
+    }
+
+    .btn-create-link {
+      background: linear-gradient(135deg, #ff9900 0%, #ffad33 100%);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 18px 36px;
+      font-size: 22px;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-create-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 153, 0, 0.4);
+    }
+
+    .btn-create-link:active {
+      transform: translateY(0);
+    }
+
+    .steps-hint {
+      margin-top: 28px;
+      padding: 16px;
+      background: #f0f4ff;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .steps-hint p {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .steps-hint ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .steps-hint ol li {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .success-banner {
+      background: #d4edda;
+      color: #155724;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .error-banner {
+      background: #f8d7da;
+      color: #721c24;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: white;
+      font-size: 16px;
+      text-decoration: underline;
+    }
+
+    .back-link:hover {
+      color: #e0e0e0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-row .aws-logo {
+      width: 60px;
+      height: 60px;
+      background: #232f3e;
+      color: #ff9900;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .brand-row .arrow {
+      font-size: 28px;
+      color: #999;
+    }
+
+    .brand-row .devin-logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div>
+  <div class="connect-card">
+
+    <div class="brand-row">
+      <div class="aws-logo">AWS</div>
+      <div class="arrow">&#8594;</div>
+      <div class="devin-logo">Devin</div>
+    </div>
+
+    <h1>Connect AWS to Devin</h1>
+    <p class="subtitle">Type your info and click the big button!</p>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="success-banner">
+        Your Private Link was created!
+      </div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-banner">
+        <%= error %>
+      </div>
+    <% } %>
+
+    <form action="/aws-connect" method="post" id="connectForm">
+      <div class="form-group">
+        <label for="username">Your AWS Username</label>
+        <input
+          type="text"
+          class="form-control"
+          id="username"
+          name="username"
+          placeholder="Type your username here"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Your AWS Password</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          name="password"
+          placeholder="Type your password here"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-create-link" id="createBtn">
+        Create Private Link
+      </button>
+    </form>
+
+    <div class="steps-hint">
+      <p>How it works:</p>
+      <ol>
+        <li>Type your AWS username</li>
+        <li>Type your AWS password</li>
+        <li>Click the big orange button</li>
+        <li>Done! Devin is now connected to AWS</li>
+      </ol>
+    </div>
+  </div>
+
+  <div style="text-align: center;">
+    <a href="/" class="back-link">&#8592; Back to Home</a>
+  </div>
+</div>
+
+<script>
+  document.getElementById('connectForm').addEventListener('submit', function() {
+    var btn = document.getElementById('createBtn');
+    btn.textContent = 'Creating Link...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+  });
+</script>
+
+</body>
+</html>
