@@ -37,6 +37,26 @@ app.get('/frontend', (req,res) => {
     })
 });
 
+app.get('/aws-connect', (req, res) => {
+    res.render('aws_connect', {
+        title: 'Connect AWS to Devin',
+    });
+});
+
+app.post('/aws-connect', (req, res) => {
+    const { username, password } = req.body;
+    if (!username || !password) {
+        return res.render('aws_connect', {
+            title: 'Connect AWS to Devin',
+            error: 'Please fill in both username and password.',
+        });
+    }
+    res.render('aws_connect', {
+        title: 'Connect AWS to Devin',
+        success: true,
+    });
+});
+
 app.get('/add', (req, res) => {
     res.render('user_add', {
         title: 'This is the create user page',
